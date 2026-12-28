@@ -148,4 +148,24 @@ describe("dispatch", () => {
     expect(mockFetch).not.toHaveBeenCalled();
     expect(await (env.RULES as KVNamespace).get("bot:rules")).toBeNull();
   });
+
+  it("/blacklist from owner lists blocked users", async () => {
+    await setOwnerChatId(stateKv, "999");
+    await addToBlacklist(stateKv, "123");
+    const msg = { chat: { id: 999 }, text: "/blacklist" };
+    await dispatch(msg, env as Parameters<typeof dispatch>[1]);
+    expect(mockFetch).toHaveBeenCalledTimes(1);
+    const calls = mockFetch.mock.calls as unknown as [unknown, { body: string }][];
+    const body = JSON.parse((calls[0] as any)[1].body);
+    expect(body.text).toContain("黑名单");
+    expect(body.text).toContain("123");
+  });
+
+  it("/blacklist from non-owner is silently ignored", async () => {
+    await setOwnerChatId(stateKv, "999");
+    await addToBlacklist(stateKv, "123");
+    const msg = { chat: { id: 888 }, text: "/blacklist" };
+    await dispatch(msg, env as Parameters<typeof dispatch>[1]);
+    expect(mockFetch).not.toHaveBeenCalled();
+  });
 });

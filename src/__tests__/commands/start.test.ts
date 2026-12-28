@@ -60,6 +60,9 @@ describe("handleStart", () => {
     expect(
       body.commands.map((c: { command: string }) => c.command)
     ).toContain("rules");
+    expect(
+      body.commands.map((c: { command: string }) => c.command)
+    ).toContain("blacklist");
   });
 
   it("issues exactly two calls: setMyCommands then sendMessage", async () => {

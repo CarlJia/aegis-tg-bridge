@@ -125,6 +125,8 @@ export async function handleMessage(
       await pushSummary(env.STATE, todayDate(), {
         ts: Date.now(),
         chat_id: chatIdStr,
+        ...(message.from?.username ? { username: message.from.username } : {}),
+        ...(message.from?.first_name ? { first_name: message.from.first_name } : {}),
         snippet: text,
         rule_hit: route.rule,
         has_media: message.caption !== undefined || message.text === undefined,
