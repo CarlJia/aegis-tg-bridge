@@ -4,6 +4,8 @@ import type { MessageMap } from "../telegram/types";
 export interface SummaryEntry {
   ts: number;
   chat_id: string;
+  username?: string;
+  first_name?: string;
   snippet: string;
   rule_hit: string;
   has_media: boolean;

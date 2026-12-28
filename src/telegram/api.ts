@@ -55,6 +55,7 @@ export const tgCall = tgFetch;
 export interface TgSendOptions {
   parseMode?: "HTML" | "Markdown";
   replyMarkup?: Record<string, unknown>;
+  disableWebPagePreview?: boolean;
 }
 
 /**
@@ -74,6 +75,9 @@ export async function tgSendMessage(
   };
   if (options.replyMarkup !== undefined) {
     body.reply_markup = options.replyMarkup;
+  }
+  if (options.disableWebPagePreview) {
+    body.disable_web_page_preview = true;
   }
   const result = await tgFetch<{ message_id: number }>("sendMessage", body, env);
   return result?.message_id ?? null;

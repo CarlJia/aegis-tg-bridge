@@ -6,6 +6,7 @@ import { handleStats } from "./stats";
 import { handleSettings } from "./settings";
 import { handleBlock } from "./block";
 import { handleUnblock } from "./unblock";
+import { handleBlacklist } from "./blacklist";
 import { handleRevoke } from "./revoke";
 import { handleWhitelist } from "./whitelist";
 import { handleRules } from "./rules";
@@ -51,6 +52,9 @@ export async function dispatch(
       break;
     case "/unblock":
       await handleUnblock(message, env, ownerId);
+      break;
+    case "/blacklist":
+      await handleBlacklist(message, env, ownerId);
       break;
     case "/revoke":
       await handleRevoke(message, env, ownerId);
